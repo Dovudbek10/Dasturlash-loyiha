@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secure Access</title>
+<link rel="stylesheet" href="login.css">
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<main>
+  <div class="bar"><i></i><i></i><i></i><span>root@secure-gate</span></div>
+  <h1>SECURE ACCESS</h1>
+  <p id="term" aria-live="polite"></p>
+
+  <div class="tabs">
+    <input type="radio" name="tab" id="t1" {{T1}}>
+    <label for="t1">Kirish</label>
+    <input type="radio" name="tab" id="t2" {{T2}}>
+    <label for="t2">Ro‘yxatdan o‘tish</label>
+    <input type="radio" name="tab" id="t3" {{T3}}>
+    <label for="t3">Tiklash</label>
+
+    <div id="out">{{MSG}}</div>
+
+    <form id="f1" method="post" action="/login">
+      <input name="login" placeholder="Login" autocomplete="username" required>
+      <input name="password" type="password" placeholder="Parol" required>
+      <button>Kirish</button>
+    </form>
+
+    <form id="f2" method="post" action="/register">
+      <input name="login" placeholder="Login" required>
+      <input name="password" type="password" placeholder="Parol (kamida 4 belgi)" class="meter" required>
+      <div class="strength"><b></b></div>
+      <small>Parol kuchi: <span>kiritilmagan</span></small>
+      <input name="secret" placeholder="Maxfiy so‘z" required>
+      <button>Akkaunt yaratish</button>
+    </form>
+
+    <form id="f3" method="post" action="/forgot">
+      <input name="login" placeholder="Login" required>
+      <input name="secret" placeholder="Maxfiy so‘z" required>
+      <input name="password" type="password" placeholder="Yangi parol (kamida 4 belgi)" class="meter" required>
+      <div class="strength"><b></b></div>
+      <small>Parol kuchi: <span>kiritilmagan</span></small>
+      <button>Parolni yangilash</button>
+    </form>
+  </div>
+
+  <button type="button" id="eye">Parolni ko‘rsatish</button>
+  <p id="caps" hidden>Caps Lock yoqilgan</p>
+</main>
+<script src="login.js"></script>
+</body>
+</html>
